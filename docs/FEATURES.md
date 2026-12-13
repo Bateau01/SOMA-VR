@@ -14,6 +14,7 @@
 - Accessibility VR settings, such as REMOTE GRAB and TERMINAL LASER POINTER.
 - Desktop VR mirroring
 - Custom eye-tracking-specific VR settings, such as dynamic foveated rendering, foveated flashlight usage, gaze-reactive enemies, and more.
+- Custom contextualised VR hints for story-releated events, player guidance, controller layout, and more. VR hints vary with custom hand holograms, controller holograms, and text-based hints. 
 
 ## Movement, body and input
 
@@ -49,10 +50,3 @@ These systems preserve authored story callbacks where implemented. Their presenc
 - Optional binaural HRTF processing using Steam Audio through the mod's FMOD Ex adapter.
 - The adapter retains SOMA's authored attenuation, occlusion, reverb and event handling. This is not a new geometry-based acoustic simulation of every room.
 - Script bridges distinguish an active VR runtime from ordinary flatscreen gameplay. Launch SOMA without injection for flatscreen; the modified scripts retain their non-VR paths.
-
-## Explicit limits
-
-- Only the executable hash in the README is targeted by the native hooks.
-- The primary documented headset test setup is Quest 3S through Steam Link/SteamVR.
-- The user has since tested gaze-directed flashlight and DFR on eye-tracking hardware; this does not establish every eye-reactive interaction.
-- Automated callback/math tests and native save loads do not replace controller-driven playthroughs.
