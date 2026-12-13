@@ -7,22 +7,23 @@ A native full-VR conversion mod for SOMA, created using its existing HPL3 engine
 <img width="1024" height="1536" alt="exec-0732d610-9d19-434a-824e-22f9dee6b318" src="https://github.com/user-attachments/assets/da439dec-0070-4f9e-bf7b-02b16d6f9941" />
 
 
-# Features and validation status
-
-This inventory describes included implementation, not a claim that every interaction or hardware combination has passed physical testing.
+# Features
 
 ## Rendering and presentation
 
 - OpenXR stereoscopic rendering with runtime-provided per-eye FOV and recommended image sizes; asymmetric eye crops and submission.
 - Tracked head rotation and translation, world-scale control and recentering.
 - Native lighting, shadows and materials for story-dependent human, diving, deep-sea and amputated hand variants, including wrist closures.
-- World-scale compensation for apparent hand size; S26BY adds the missing native mesh-update compensation; S26CC retains authored eye height without additional world-scale height compensation.
+- World-scale compensation for apparent hand size.
 - Spatial subtitles and hints, subtitle distance settings, and adjustable flat-panel presentation distance.
-- Presentation routes for menus, loading, startup sequences, pause and death/retry. These have received fixes but remain part of regression testing.
-- Comfort controls for selected post effects, distortion, vignette, camera shake, and more.
-- Dynamic Foveated Rendering for performance improvement under heavy GPU loads.
-- Texture Budget Boost increase to have textures load in quicker.
-- Custom contextualised VR hints.
+- Presentation routes for menus, loading, startup sequences, pause and death/retry.
+- Comfort controls for selected post effects, distortion, vignette and camera shake.
+- Custom SMAA anti-aliasing option.
+- Supports 120Hz Physics as a toggleable VR settings option.
+- Accessibility VR settings, such as REMOTE GRAB and TERMINAL LASER POINTER.
+- Desktop VR mirroring
+- Custom eye-tracking-specific VR settings, such as dynamic foveated rendering, foveated flashlight usage, gaze-reactive enemies, and more.
+- Custom contextualised VR hints for story-releated events, player guidance, controller layout, and more. VR hints vary with custom hand holograms, controller holograms, and text-based hints. 
 
 ## Movement, body and input
 
@@ -30,9 +31,10 @@ This inventory describes included implementation, not a claim that every interac
 - Physical crouching and seated/standing-related options, plus button controls.
 - Body heading and shoulder holster tracking/recentering logic.
 - Native-styled VR SETTINGS menus, including bindings and slider settings.
-- Analog grip/trigger finger animation, with additional tracked-finger paths gated by available hardware/runtime data.
+- Analog and dynamic grip/trigger finger animation, with additional tracked-finger paths gated by available hardware/runtime data.
 - Optional tracker and eye-gaze integration. Eye gaze is not a replacement for the rendered headset FOV.
 - Finger tracking for controllers that have finger tracking capabilities, like Valve Index Kunckles, Steam Frame controllers, etc.
+- Custom Omni-Directional sprinting VR settings option.
 
 ## Physical interactions
 
@@ -47,7 +49,8 @@ This inventory describes included implementation, not a claim that every interac
 - Manual cables/connectors and phone-call interaction paths.
 - Head-touch flashlight gesture gated by the game's flashlight availability.
 - Authored-animation suppression and physical-hand visibility rules for story sequences.
-- Controller haptics whenever something is interactable, or as a reference to the shoulder stowing radius. Pulses vary in intensity depending on the interaction. 
+- Controller haptics whenever something is interactable, or as a reference to the shoulder stowing radius. Pulses vary in intensity depending on the interaction.
+- Authored hand poses for all mechanisms (doors, levers, switches, wheels, knobs, etc), and items.
 
 These systems preserve authored story callbacks where implemented. Their presence is not proof of every map/save-state combination; continue reporting reproducible failures.
 
@@ -59,7 +62,7 @@ These systems preserve authored story callbacks where implemented. Their presenc
 
 ## Download and install
 
-Download the latest `SOMA-VR-vx.xx.zip` from this repository's **Releases** section. Consider creating a backup of your existing SOMA game folder. I tried to implement dual-mode functionality, but that hasn't been fully tested yet.
+Download the latest `SOMA-VR-vx.xx.zip` from this repository's **Releases** section. Consider creating a backup of your existing SOMA game folder.
 
 1. Download and extract the latest release of SOMA-VR in the "Releases" section.
 2. Run the SOMA-VR setup.exe file.
@@ -80,17 +83,15 @@ This mod was created using my existing hardware setup, which includes a Meta Que
 - `runtime/`: cumulative player overlay, launcher, native hand assets and audio components.
 - `source/`: current native payload, included support code and audio adapter source.
 - `scripts/`: portable build and package-verification tools.
-- `tests/`: native hand-size, menu/height and launcher regression tests, including the pre-fix hand-size fixture.
 - `third_party/`: the frozen base DLL required by the current native build.
 - `reference/`: Steam Audio development headers.
-- `legacy/`: recovered session-4 and session-5 C++ source snapshots; not the active build.
 - `docs/`: installation, feature status, build details, provenance, release notes and GitHub instructions.
 
 See [BUILD.md](docs/BUILD.md) for the verified native build.
 
 ## Reporting a problem
 
-Describe the issue, map, object, steps to reproduce, headset/controllers, OpenXR runtime, refresh rate and build. Include whether it was a new game or an existing save. Additionally, please upload hpl3vr.log and hpl.log for debugging.
+Describe the issue, map, object, steps to reproduce, headset/controllers, OpenXR runtime, refresh rate and build. Include whether it was a new game or an existing save. Additionally, please use the "COLLECT-SOMA-VR-LOGS.bat" file to collect your logs, and upload that folder once generated.
 
 ## Credits and notices
 
@@ -137,4 +138,6 @@ A: Enable "DESKTOP MIRROR" in your VR settings, under "VIDEO". You might need to
 
 ## AI Disclaimer
 
-This project was created with AI assistance. Despite that, I've already poured over 250 hours on this project. HPL3 is not an easy engine to work with, and this mod took a lot of iterating, testing, decompilation, fixing, and testing again. 
+This project was created with AI assistance. Despite that, I've already poured over 300 hours on this project. HPL3 is not an easy engine to work with, and this mod took a lot of iterating, testing, decompilation, fixing, and testing again.
+
+Please don't use or upload my code or VR mod without my explicit permission.
