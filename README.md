@@ -78,11 +78,14 @@ The Windows launcher selects native support for the verified Steam executable (`
 
 This mod was created using my existing hardware setup, which includes a Meta Quest 3S via Steam Link, with an RTX 5080. OpenXR runtime discovery, eye projections and render dimensions are dynamic; that does not establish compatibility with every headset, runtime or controller. Eye gaze, finger tracking and tracker support depend on both hardware and runtime exposure.
 
+Linux is experimental and works through Proton with extra setup. See [linux/README.md](linux/README.md).
+
 ## Repository layout
 
 - `runtime/`: cumulative player overlay, launcher, native hand assets and audio components.
 - `source/`: current native payload, included support code and audio adapter source.
 - `scripts/`: portable build and package-verification tools.
+- `linux/`: launcher and OpenXR layer for running the mod through Proton.
 - `third_party/`: the frozen base DLL required by the current native build.
 - `reference/`: Steam Audio development headers.
 - `docs/`: installation, feature status, build details, provenance, release notes and GitHub instructions.

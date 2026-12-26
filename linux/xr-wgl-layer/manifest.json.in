@@ -1,0 +1,12 @@
+{
+    "file_format_version": "1.0.0",
+    "api_layer": {
+        "name": "XR_APILAYER_LOCAL_wine_wgl",
+        "library_path": "@LIB@",
+        "api_version": "1.0",
+        "implementation_version": "1",
+        "description": "Rebinds Wine WGL OpenXR sessions to the underlying host EGL context",
+        "enable_environment": "XR_WINE_WGL_LAYER",
+        "disable_environment": "XR_WINE_WGL_LAYER_DISABLE"
+    }
+}
